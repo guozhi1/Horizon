@@ -42,6 +42,8 @@
       "profile": "tech-news"
     },
     "rss": [
+      { "name": "环球网国内", "url": "https://rsshub.rss.tips/huanqiu/news", "enabled": true, "category": "cn-news", "profile": "hot-news" },
+      { "name": "人民日报", "url": "https://rsshub.rss.tips/people/paper", "enabled": true, "category": "cn-news", "profile": "hot-news" },
       { "name": "联合早报", "url": "https://rsshub.rss.tips/zaobao/znews", "enabled": true, "category": "cn-news", "profile": "hot-news" },
       { "name": "财联社电报", "url": "https://rsshub.rss.tips/cls/telegraph", "enabled": true, "category": "cn-news", "profile": "finance-news" },
       { "name": "雨苁博客", "url": "https://rsshub.rss.tips/ddosi", "enabled": true, "category": "tech-blog", "profile": "tech-blog" },
