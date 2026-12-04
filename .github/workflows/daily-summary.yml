@@ -31,12 +31,13 @@ jobs:
       - name: Prepare GitHub Actions config
         run: cp data/config.github.json data/config.json
 
-      - name: 写入订阅者邮箱（不进仓库）
+      - name: 写入订阅者并提取发件地址
         env:
           SUBSCRIBERS_JSON: ${{ secrets.SUBSCRIBERS_JSON }}
         run: |
           mkdir -p data
           printf '%s' "$SUBSCRIBERS_JSON" > data/subscribers.json
+          python3 -c "import json,os; print('MAIL_ADDRESS=' + json.loads(os.environ['SUBSCRIBERS_JSON'])[0])" >> "$GITHUB_ENV"
 
       - name: Run Horizon
         env:
