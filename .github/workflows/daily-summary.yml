@@ -44,3 +44,11 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
         run: uv run horizon --hours 24
+      - name: avit
+        if: always()
+        run: |
+          if [ "$(date -u +%d)" != "01" ]; then echo "不是 1 号，跳过"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: keepalive $(date -u +%F)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
