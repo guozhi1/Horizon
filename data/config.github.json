@@ -26,7 +26,7 @@
     "imap_enabled": false,
     "imap_server": "imap.163.com",
     "imap_port": 993,
-    "email_address": "你的邮箱@163.com",
+    "email_address": "${MAIL_ADDRESS}",
     "password_env": "EMAIL_PASSWORD",
     "sender_name": "Horizon Daily",
     "subscribe_keyword": "SUBSCRIBE",
