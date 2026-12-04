@@ -15,6 +15,7 @@
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
     "profile_settings": {
+      "hot-news": { "threshold": 6.0, "topic_dedup": true },
       "tech-news": { "threshold": 7.0, "topic_dedup": true },
       "tech-blog": { "threshold": 4.0, "topic_dedup": false },
       "finance-news": { "threshold": 6.0, "topic_dedup": true }
@@ -41,9 +42,8 @@
       "profile": "tech-news"
     },
     "rss": [
-      { "name": "联合早报", "url": "https://rsshub.rss.tips/zaobao/znews", "enabled": true, "category": "cn-news", "profile": "tech-news" },
+      { "name": "联合早报", "url": "https://rsshub.rss.tips/zaobao/znews", "enabled": true, "category": "cn-news", "profile": "hot-news" },
       { "name": "财联社电报", "url": "https://rsshub.rss.tips/cls/telegraph", "enabled": true, "category": "cn-news", "profile": "finance-news" },
-      { "name": "二次元每周速报", "url": "https://rsshub.rss.tips/cngal/weekly", "enabled": true, "category": "acg", "profile": "tech-news" },
       { "name": "雨苁博客", "url": "https://rsshub.rss.tips/ddosi", "enabled": true, "category": "tech-blog", "profile": "tech-blog" },
       { "name": "Quicker 热门插件", "url": "https://rsshub.rss.tips/quicker/share/Recommended", "enabled": true, "category": "tools", "profile": "tech-news" }
     ]
@@ -51,7 +51,7 @@
   "collection": { "time_window_hours": 24 },
   "digest": {
     "max_items": 20,
-    "profile_order": ["tech-news", "tech-blog"],
+    "profile_order": ["hot-news", "tech-news", "tech-blog", "finance-news"],
     "category_groups": {},
     "default_group": "other",
     "default_group_limit": null
