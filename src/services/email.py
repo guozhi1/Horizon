@@ -13,6 +13,7 @@ from email.mime.text import MIMEText
 from email.policy import default
 from email.utils import parseaddr
 from typing import List
+_ANCHOR_TAG_RE = re.compile(r'<span id="[^"]+"></span>')
 
 try:
     import markdown
@@ -35,15 +36,18 @@ _LIST_AFTER_TEXT_RE = re.compile(rf"(?m)^((?!{_LIST_ITEM}).*\S.*)\n(?={_LIST_ITE
 
 
 def _escape_email_text(value: str) -> str:
-    """Block raw HTML without escaping the summarizer's entities a second time.
+    """Block raw HTML while preserving generated anchor targets."""
+    anchors = []
 
-    Escaping < is enough to stop raw HTML. Existing entities such as &#x27;
-    are left for Markdown to pass through, and bare & is escaped by Markdown.
-    > is left alone so the app's own blockquotes still work; untrusted text
-    reaches here as &gt;, so it can't start one. Python-Markdown doesn't treat
-    \\| as an escape, so it is unescaped to avoid a stray backslash.
-    """
-    return value.replace("<", "&lt;").replace("\\|", "|")
+    def _stash(match: re.Match) -> str:
+        anchors.append(match.group(0))
+        return f"\x00ANCHOR{len(anchors) - 1}\x00"
+
+    stashed = _ANCHOR_TAG_RE.sub(_stash, value)
+    stashed = stashed.replace("<", "&lt;").replace("\\|", "|")
+    for index, anchor in enumerate(anchors):
+        stashed = stashed.replace(f"\x00ANCHOR{index}\x00", anchor)
+    return stashed
 
 
 def _prepare_email_markdown(value: str) -> str:
