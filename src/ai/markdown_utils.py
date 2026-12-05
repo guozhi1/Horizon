@@ -94,10 +94,11 @@ def _convert_details_to_markdown(value: str) -> str:
 
 
 def clean_app_summary_markdown(value: str) -> str:
-    """Flatten app-generated HTML snippets embedded in summary Markdown.
+    """Flatten app-generated HTML snippets embedded in summary Markdown."""
 
-    Unknown raw HTML is intentionally left in place so callers can choose their
-    own safety boundary. Email, for example, escapes after this cleanup step.
-    """
-    value = _ANCHOR_ID_RE.sub("", value)
+    def _keep_anchor(match: re.Match) -> str:
+        id_match = re.search(r'id=["\']([^"\']+)["\']', match.group(0))
+        return f'<span id="{id_match.group(1)}"></span>' if id_match else ""
+
+    value = _ANCHOR_ID_RE.sub(_keep_anchor, value)
     return _convert_details_to_markdown(value)
