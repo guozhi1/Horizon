@@ -223,10 +223,10 @@ class DailySummarizer:
                         anchor_id=view_item.anchor_id,
                         title_override=view_item.title,
                         score_override=view_item.score,
+                        back_link='[↑ 返回目录](#toc)',
                     )
-                    + '[↑ 返回目录](#toc)\n\n'
                 )
-
+                
         toc = '<span id="toc"></span>\n\n' + "\n\n".join(toc_sections) + "\n\n---\n\n"
         return normalize_language(header + toc + "".join(body_sections), language)
 
