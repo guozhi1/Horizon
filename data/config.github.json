@@ -46,8 +46,7 @@
       { "name": "人民日报", "url": "https://rsshub.rss.tips/people/paper", "enabled": true, "category": "cn-news", "profile": "hot-news" },
       { "name": "联合早报", "url": "https://rsshub.rss.tips/zaobao/znews", "enabled": true, "category": "cn-news", "profile": "hot-news" },
       { "name": "财联社电报", "url": "https://rsshub.rss.tips/cls/telegraph", "enabled": true, "category": "cn-news", "profile": "finance-news" },
-      { "name": "雨苁博客", "url": "https://rsshub.rss.tips/ddosi", "enabled": true, "category": "tech-blog", "profile": "tech-blog" },
-      { "name": "Quicker 热门插件", "url": "https://rsshub.rss.tips/quicker/share/Recommended", "enabled": true, "category": "tools", "profile": "tech-news" }
+      { "name": "雨苁博客", "url": "https://rsshub.rss.tips/ddosi", "enabled": true, "category": "tech-blog", "profile": "tech-blog" }
     ]
   },
   "collection": { "time_window_hours": 24 },
