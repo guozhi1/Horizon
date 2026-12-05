@@ -226,7 +226,7 @@ class DailySummarizer:
                 for view_item in group.items
             )
 
-        toc = "\n\n".join(toc_sections) + "\n\n---\n\n"
+        toc = '<span id="toc"></span>\n\n' + "\n\n".join(toc_sections) + "\n\n---\n\n"
         return normalize_language(header + toc + "".join(body_sections), language)
 
     def generate_webhook_overview(
