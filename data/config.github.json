@@ -30,7 +30,7 @@
     "imap_port": 993,
     "email_address": "${MAIL_ADDRESS}",
     "password_env": "EMAIL_PASSWORD",
-    "sender_name": "每日速递",
+    "sender_name": "Horizon",
     "subscribe_keyword": "SUBSCRIBE",
     "unsubscribe_keyword": "UNSUBSCRIBE"
   },
