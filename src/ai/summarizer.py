@@ -224,7 +224,7 @@ class DailySummarizer:
                         title_override=view_item.title,
                         score_override=view_item.score,
                     )
-                    + '<a href="#toc">↑ 返回目录</a>\n\n'
+                    + '[↑ 返回目录](#toc)\n\n'
                 )
 
         toc = '<span id="toc"></span>\n\n' + "\n\n".join(toc_sections) + "\n\n---\n\n"
