@@ -212,19 +212,20 @@ class DailySummarizer:
                 )
             toc_sections.append("\n".join(toc_entries))
             body_sections.append(f"## {profile_name}\n\n")
-            body_sections.extend(
-                self._format_item(
-                    view_item.item,
-                    labels,
-                    language,
-                    view_item.index,
-                    heading_level=3,
-                    anchor_id=view_item.anchor_id,
-                    title_override=view_item.title,
-                    score_override=view_item.score,
+            for view_item in group.items:
+                body_sections.append(
+                    self._format_item(
+                        view_item.item,
+                        labels,
+                        language,
+                        view_item.index,
+                        heading_level=3,
+                        anchor_id=view_item.anchor_id,
+                        title_override=view_item.title,
+                        score_override=view_item.score,
+                    )
+                    + '<a href="#toc">↑ 返回目录</a>\n\n'
                 )
-                for view_item in group.items
-            )
 
         toc = '<span id="toc"></span>\n\n' + "\n\n".join(toc_sections) + "\n\n---\n\n"
         return normalize_language(header + toc + "".join(body_sections), language)
