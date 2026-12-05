@@ -307,6 +307,7 @@ class DailySummarizer:
         anchor_id: Optional[str] = None,
         title_override: Optional[str] = None,
         score_override: float | str | None = None,
+        back_link: str = "",
     ) -> str:
         """Format a single ContentItem into Markdown."""
         artifact = item.processing.artifacts.get(language) if item.processing else None
@@ -403,10 +404,13 @@ class DailySummarizer:
             tags_str = ", ".join([f"`#{_escape_markdown(t)}`" for t in analysis.tags])
             lines.append("")
             lines.append(f"**{labels['tags']}**: {tags_str}")
-
+            
+        if back_link:
+            lines.append("")
+            lines.append(back_link)
         lines.append("")
         lines.append("---")
-
+        
         return "\n".join(lines) + "\n\n"
 
     def _generate_empty_summary(self, date: str, total_fetched: int, labels: dict) -> str:
